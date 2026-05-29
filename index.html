@@ -22,15 +22,10 @@
         <div class="hero-content">
           <p class="eyebrow">Primer acercamiento tecnico</p>
           <h1>Inteligencia Artificial</h1>
-          <p class="lead">
-            De probabilidad y modelos simples a redes neuronales, contexto y
-            soluciones especializadas.
-          </p>
+          <p class="presenter">Presentado por: <strong>Pedro Abarca</strong></p>
+          <p class="lead">De probabilidad y modelos simples a redes neuronales, contexto y soluciones especializadas.</p>
           <div class="hero-panel">
-            <div>
-              <strong>Idea central</strong>
-              <span>La IA aprende patrones, transforma datos y reduce error.</span>
-            </div>
+            <div><strong>Idea central</strong><span>La IA aprende patrones, transforma datos y reduce error.</span></div>
             <button class="primary" data-jump="#probabilidad">Iniciar</button>
           </div>
         </div>
@@ -40,21 +35,14 @@
         <div>
           <p class="eyebrow">01 / Fundamento</p>
           <h2>Que es probabilidad</h2>
-          <p>
-            La probabilidad mide que tan posible es que ocurra un evento. En IA
-            no buscamos una verdad magica: estimamos salidas bajo incertidumbre.
-          </p>
-          <p>
-            Cada prediccion es una apuesta informada por datos previos. Mientras
-            mas representativos sean los datos, mejor puede el modelo aproximar
-            el comportamiento real.
-          </p>
+          <p>La probabilidad mide que tan posible es que ocurra un evento. En IA no buscamos una verdad magica: estimamos salidas bajo incertidumbre.</p>
+          <p>Cada prediccion es una apuesta informada por datos previos. Mientras mas representativos sean los datos, mejor puede el modelo aproximar el comportamiento real.</p>
         </div>
         <div class="panel">
           <div class="lab-head"><span>Simulador</span><strong id="probabilityValue">70%</strong></div>
           <input id="probabilitySlider" type="range" min="0" max="100" value="70" />
           <div class="chance-grid" id="chanceGrid"></div>
-          <p class="micro">Un modelo estima que resultado parece mas probable con la evidencia disponible.</p>
+          <p class="micro">Un modelo no dice "siempre pasara"; dice "con esta evidencia, este resultado parece mas probable".</p>
         </div>
       </section>
 
@@ -62,12 +50,8 @@
         <div class="heading">
           <p class="eyebrow">02 / De una recta a un sistema complejo</p>
           <h2>La base: y = mx + b</h2>
-          <p>
-            Muchos modelos nacen de una idea sencilla: encontrar una relacion
-            entre entradas y salidas. Si la relacion es proporcional, podemos
-            aproximarla con una recta. En problemas reales hay muchas variables
-            interactuando y aparecen relaciones no lineales.
-          </p>
+          <p>Muchos modelos parten de una relacion lineal: una entrada, un peso, un sesgo y una salida. El problema real aparece cuando las variables interactuan en multiples direcciones.</p>
+          <p>En modelos complejos ya no pensamos en una sola recta. Podemos tener muchas relaciones al mismo tiempo: rectas, planos, curvas y fronteras que se combinan para representar patrones no lineales.</p>
         </div>
         <div class="wide-panel">
           <canvas id="lineCanvas"></canvas>
@@ -78,33 +62,30 @@
             <p class="micro">Cuando el cambio de una variable no produce un cambio proporcional en la salida, entramos en relaciones no lineales.</p>
           </aside>
         </div>
+        <div class="complexity-lab">
+          <div>
+            <h3>Complejidad del modelo</h3>
+            <p>Cada linea representa una relacion aprendida en una direccion distinta del espacio de datos. Al combinar muchas transformaciones simples, el modelo crea fronteras mas flexibles.</p>
+          </div>
+          <canvas id="complexCanvas"></canvas>
+        </div>
       </section>
 
       <section class="slide split" id="perceptron" data-title="Perceptron">
         <div>
           <p class="eyebrow">03 / Unidad minima</p>
           <h2>Perceptrones: transformar informacion</h2>
-          <p>
-            Un perceptron recibe features, multiplica cada entrada por un peso,
-            suma un bias y aplica una funcion de activacion para producir una salida.
-          </p>
-          <p>
-            La informacion aprendida queda codificada en pesos y sesgos: una
-            configuracion numerica que transforma nuevas entradas.
-          </p>
+          <p>Un perceptron recibe features, multiplica cada entrada por un peso, suma un bias y aplica una funcion de activacion para producir una salida.</p>
+          <p>La informacion aprendida queda codificada en pesos y sesgos. No es memoria literal: es una configuracion numerica que transforma nuevas entradas.</p>
         </div>
         <div class="panel">
           <svg viewBox="0 0 620 360" class="perceptron">
             <circle cx="70" cy="80" r="28"></circle><text x="70" y="86">x1</text>
             <circle cx="70" cy="180" r="28"></circle><text x="70" y="186">x2</text>
             <circle cx="70" cy="280" r="28"></circle><text x="70" y="286">x3</text>
-            <line x1="98" y1="80" x2="310" y2="180"></line>
-            <line x1="98" y1="180" x2="310" y2="180"></line>
-            <line x1="98" y1="280" x2="310" y2="180"></line>
-            <circle class="core" cx="350" cy="180" r="68"></circle>
-            <text x="350" y="174">sum(wx)+b</text><text x="350" y="202">activacion</text>
-            <line x1="418" y1="180" x2="545" y2="180"></line>
-            <circle cx="570" cy="180" r="30"></circle><text x="570" y="186">y</text>
+            <line x1="98" y1="80" x2="310" y2="180"></line><line x1="98" y1="180" x2="310" y2="180"></line><line x1="98" y1="280" x2="310" y2="180"></line>
+            <circle class="core" cx="350" cy="180" r="68"></circle><text x="350" y="174">sum(wx)+b</text><text x="350" y="202">activacion</text>
+            <line x1="418" y1="180" x2="545" y2="180"></line><circle cx="570" cy="180" r="30"></circle><text x="570" y="186">y</text>
           </svg>
           <div class="formula" id="perceptronFormula"></div>
           <div class="mini-controls">
@@ -119,53 +100,35 @@
         <div class="heading">
           <p class="eyebrow">04 / De neuronas a redes</p>
           <h2>Muchos perceptrones forman un cerebro artificial</h2>
-          <p>
-            Las redes neuronales se inspiran en el cerebro humano, pero no lo
-            copian. Unen unidades simples para aprender representaciones cada vez mas complejas.
-          </p>
+          <p>Las redes neuronales se inspiran en el cerebro humano, pero no lo copian. Unen muchas unidades simples para aprender representaciones cada vez mas complejas.</p>
         </div>
         <div class="network-stage">
           <canvas id="networkCanvas"></canvas>
-          <div class="meter-card">
-            <span>Error del modelo</span><strong id="errorValue">0.86</strong>
-            <div class="meter"><i id="errorBar"></i></div>
-          </div>
+          <div class="meter-card"><span>Error del modelo</span><strong id="errorValue">0.86</strong><div class="meter"><i id="errorBar"></i></div></div>
         </div>
       </section>
 
       <section class="slide split" id="contexto" data-title="Contexto">
         <div>
           <p class="eyebrow">05 / Modelos genericos</p>
-          <h2>ChatGPT, Copilot, Claude, Gemini y el contexto</h2>
-          <p>
-            Los modelos genericos son poderosos porque aprendieron patrones de
-            muchisimos dominios. Pero en temas especializados pueden fallar si
-            no tienen informacion suficiente del dominio, del negocio o del caso concreto.
-          </p>
-          <p>
-            El contexto es la informacion adicional que orienta al modelo para
-            responder mejor dentro de un problema especifico.
-          </p>
+          <h2>ChatGPT, Copilot, Claude, Gemini y el limite del conocimiento general</h2>
+          <p>Los modelos genericos son poderosos porque aprendieron patrones de muchisimos dominios. Pero en temas especializados pueden fallar si la informacion especifica no esta en su entrenamiento o si la tarea necesita datos actuales, internos o muy contextuales.</p>
+          <p>Ahi aparece un concepto clave: <strong>el contexto</strong>. Es la informacion adicional que orienta al modelo para responder con mayor precision dentro de un problema concreto.</p>
         </div>
-        <div class="context-card">
-          <div>Modelo generico</div><div>+ datos del negocio</div><div>+ reglas del dominio</div><div>+ features relevantes</div><div class="accent">= respuesta especializada</div>
-        </div>
+        <div class="context-card"><div>Modelo generico</div><div>+ datos del negocio</div><div>+ reglas del dominio</div><div>+ features relevantes</div><div class="accent">= respuesta especializada</div></div>
       </section>
 
       <section class="slide" id="producto" data-title="Producto">
         <div class="heading">
           <p class="eyebrow">06 / Nuestro enfoque</p>
           <h2>Modelos personalizados para reducir el error</h2>
-          <p>
-            El producto consiste en preparar features, transformar la informacion
-            y ajustar modelos especializados para que la salida tenga el menor error posible.
-          </p>
+          <p>El producto consiste en especificar, preparar y transformar features para que el modelo aprenda una relacion ajustada al problema real.</p>
         </div>
         <div class="pipeline">
-          <article><span>1</span><strong>Datos</strong><p>Entradas observables.</p></article>
-          <article><span>2</span><strong>Features</strong><p>Variables limpias y relevantes.</p></article>
-          <article><span>3</span><strong>Modelo</strong><p>Aprende patrones.</p></article>
-          <article><span>4</span><strong>Salida</strong><p>Prediccion con menor error.</p></article>
+          <article><span>1</span><strong>Datos</strong><p>Entradas observables del negocio o del proceso.</p></article>
+          <article><span>2</span><strong>Features</strong><p>Variables limpias, transformadas y relevantes.</p></article>
+          <article><span>3</span><strong>Modelo</strong><p>Aprende pesos, patrones, reglas o representaciones.</p></article>
+          <article><span>4</span><strong>Salida</strong><p>Prediccion con el menor error posible.</p></article>
         </div>
       </section>
 
@@ -173,20 +136,14 @@
         <div>
           <p class="eyebrow">07 / Familias de aprendizaje</p>
           <h2>Supervisado, no supervisado, ML y Deep Learning</h2>
-          <p>
-            En aprendizaje supervisado entrenamos con ejemplos que ya tienen
-            respuesta. En no supervisado buscamos patrones sin una etiqueta previa.
-          </p>
-          <p>
-            Machine Learning es la familia amplia. Deep Learning es una rama
-            basada en redes profundas con muchas capas.
-          </p>
+          <p>En aprendizaje supervisado entrenamos con ejemplos que ya tienen respuesta. En no supervisado buscamos patrones sin una etiqueta previa.</p>
+          <p>Machine Learning es la familia amplia de tecnicas que aprenden de datos. Deep Learning es una rama basada en redes profundas capaces de aprender representaciones complejas.</p>
         </div>
         <div class="compare-grid">
-          <article><span>Supervisado</span><strong>Entrada + respuesta</strong><p>Clasificacion y regresion.</p></article>
-          <article><span>No supervisado</span><strong>Entrada sin respuesta</strong><p>Clusters y patrones ocultos.</p></article>
-          <article><span>Machine Learning</span><strong>Modelos estadisticos</strong><p>Arboles, regresiones, boosting.</p></article>
-          <article><span>Deep Learning</span><strong>Redes profundas</strong><p>CNN, LSTM y transformers.</p></article>
+          <article><span>Supervisado</span><strong>Entrada + respuesta</strong><p>Clasificacion, regresion y prediccion.</p></article>
+          <article><span>No supervisado</span><strong>Entrada sin respuesta</strong><p>Segmentacion, clusters y patrones ocultos.</p></article>
+          <article><span>Machine Learning</span><strong>Modelos interpretables</strong><p>Arboles, regresiones, boosting.</p></article>
+          <article><span>Deep Learning</span><strong>Redes con muchas capas</strong><p>CNN, LSTM, transformers y representaciones profundas.</p></article>
         </div>
       </section>
 
@@ -194,43 +151,53 @@
         <div class="heading">
           <p class="eyebrow">08 / Decisiones</p>
           <h2>Que es un arbol de decision</h2>
-          <p>Un arbol divide los datos mediante preguntas hasta llegar a una prediccion o categoria.</p>
+          <p>Un arbol divide los datos mediante preguntas. Cada rama reduce la incertidumbre hasta llegar a una prediccion o categoria.</p>
         </div>
-        <div class="tree-lab">
-          <div class="tree-node root">Demanda alta?</div>
-          <div class="tree-branches">
-            <div><div class="tree-node">Temporada alta?</div><div class="tree-leaf">Aumentar inventario</div></div>
-            <div><div class="tree-node">Precio competitivo?</div><div class="tree-leaf">Mantener estrategia</div></div>
-          </div>
-        </div>
+        <div class="tree-lab"><div class="tree-node root">Demanda alta?</div><div class="tree-branches"><div><div class="tree-node">Temporada alta?</div><div class="tree-leaf">Aumentar inventario</div></div><div><div class="tree-node">Precio competitivo?</div><div class="tree-leaf">Mantener estrategia</div></div></div></div>
       </section>
 
       <section class="slide" id="modelos" data-title="Modelos">
         <div class="heading">
           <p class="eyebrow">09 / Caja de herramientas</p>
           <h2>Modelos que usaremos</h2>
-          <p>Cada modelo captura patrones de una forma distinta segun el tipo de dato y objetivo.</p>
+          <p>Cada modelo tiene una forma distinta de capturar patrones. La clave es escogerlo segun el tipo de dato, el objetivo y el nivel de error aceptable.</p>
         </div>
         <div class="model-grid">
-          <article><span>Regresion logistica</span><p>Clasifica probabilidades: si/no, riesgo alto/bajo.</p></article>
-          <article><span>XGBoost</span><p>Combina muchos arboles para crear predicciones robustas.</p></article>
-          <article><span>CNN</span><p>Detecta patrones espaciales en imagenes o matrices.</p></article>
-          <article><span>LSTM</span><p>Aprende secuencias con memoria temporal.</p></article>
-          <article><span>Prophet</span><p>Modela series de tiempo con tendencia y estacionalidad.</p></article>
+          <a href="#logistica"><span>Regresion logistica</span><p>Clasifica probabilidades: si/no, riesgo alto/bajo.</p></a>
+          <a href="#xgboost"><span>XGBoost</span><p>Combina muchos arboles para predicciones robustas.</p></a>
+          <a href="#cnn"><span>CNN</span><p>Detecta patrones espaciales en imagenes o matrices.</p></a>
+          <a href="#lstm"><span>LSTM</span><p>Aprende secuencias con memoria temporal.</p></a>
+          <a href="#prophet"><span>Prophet</span><p>Modela series de tiempo con tendencia y estacionalidad.</p></a>
         </div>
       </section>
 
+      <section class="slide model-detail" id="logistica" data-title="Regresion logistica">
+        <div><p class="eyebrow">10 / Modelo supervisado</p><h2>Regresion logistica</h2><p>Aunque se llama regresion, normalmente se usa para clasificar. Toma variables de entrada, calcula una combinacion ponderada y la pasa por una funcion sigmoide para convertirla en una probabilidad entre 0 y 1.</p><p>Es util cuando queremos explicar decisiones binarias: aprobar o no, comprar o no, riesgo alto o bajo. Su fortaleza es que suele ser interpretable: podemos ver que variables empujan mas la probabilidad.</p></div>
+        <div class="model-visual sigmoid"><svg viewBox="0 0 620 360"><line x1="40" y1="300" x2="590" y2="300"></line><line x1="40" y1="40" x2="40" y2="300"></line><path d="M40 300 C180 300 210 60 360 60 C455 60 500 60 580 60"></path><circle cx="320" cy="108" r="10"></circle><text x="320" y="88">probabilidad</text></svg></div>
+      </section>
+
+      <section class="slide model-detail" id="xgboost" data-title="XGBoost">
+        <div><p class="eyebrow">11 / Boosting</p><h2>XGBoost</h2><p>XGBoost construye muchos arboles de decision de forma secuencial. Cada nuevo arbol intenta corregir los errores que dejaron los anteriores, por eso suele ser muy fuerte en datos tabulares.</p><p>Su idea central es sumar muchos modelos pequenos para formar una decision final mas precisa, estable y robusta.</p></div>
+        <div class="model-visual forest"><div><b>Arbol 1</b><span>Error base</span></div><strong>+</strong><div><b>Arbol 2</b><span>Corrige</span></div><strong>+</strong><div><b>Arbol 3</b><span>Ajusta</span></div><em>= prediccion robusta</em></div>
+      </section>
+
+      <section class="slide model-detail" id="cnn" data-title="CNN">
+        <div><p class="eyebrow">12 / Vision y patrones locales</p><h2>CNN</h2><p>Una red convolucional analiza datos como imagenes o matrices usando filtros. Cada filtro busca patrones locales: bordes, texturas, formas y combinaciones mas abstractas en capas posteriores.</p><p>En lugar de mirar todos los pixeles de golpe, una CNN recorre la imagen por regiones y aprende detectores especializados.</p></div>
+        <div class="model-visual cnn"><div class="pixel-grid"></div><div class="kernel">filtro 3x3</div><div class="feature-map">mapa de activacion</div></div>
+      </section>
+
+      <section class="slide model-detail" id="lstm" data-title="LSTM">
+        <div><p class="eyebrow">13 / Secuencias</p><h2>LSTM</h2><p>Las LSTM son redes disenadas para datos secuenciales. Mantienen una memoria interna que decide que informacion conservar, olvidar o usar en el siguiente paso.</p><p>Funcionan bien cuando el orden importa: series historicas, lenguaje, sensores, eventos y comportamientos que dependen del tiempo.</p></div>
+        <div class="model-visual lstm"><div>t-2</div><div>t-1</div><div class="active">t</div><div>t+1</div><span>memoria compartida</span></div>
+      </section>
+
+      <section class="slide model-detail" id="prophet" data-title="Prophet">
+        <div><p class="eyebrow">14 / Series de tiempo</p><h2>Prophet</h2><p>Prophet esta pensado para pronosticar series de tiempo. Separa la senal en componentes: tendencia, estacionalidad, dias especiales y ruido.</p><p>Es practico cuando queremos explicar ventas, demanda, trafico o cualquier metrica que cambia con el calendario.</p></div>
+        <div class="model-visual prophet"><svg viewBox="0 0 640 360"><line x1="45" y1="300" x2="600" y2="300"></line><line x1="45" y1="45" x2="45" y2="300"></line><path class="trend" d="M55 250 C150 230 190 205 270 185 C380 158 470 120 590 82"></path><path class="season" d="M55 245 C95 205 120 285 160 235 C200 185 225 265 265 215 C310 165 340 248 380 190 C430 132 455 220 500 160 C545 102 560 180 590 118"></path></svg></div>
+      </section>
+
       <section class="slide closing" id="cierre" data-title="Cierre">
-        <div>
-          <p class="eyebrow">10 / Cierre</p>
-          <h2>La IA no es magia: es estructura</h2>
-          <p>
-            Probabilidad, datos, features, modelos, entrenamiento, contexto y
-            medicion de error. Cuando esas piezas se alinean, la IA se convierte
-            en una herramienta especializada.
-          </p>
-          <button class="primary" data-jump="#inicio">Volver al inicio</button>
-        </div>
+        <div><p class="eyebrow">15 / Cierre</p><h2>La IA no es magia: es estructura</h2><p>Probabilidad, datos, features, modelos, entrenamiento, contexto y medicion de error. Cuando esas piezas se alinean, la IA deja de ser una promesa generica y se convierte en una herramienta especializada.</p><button class="primary" data-jump="#inicio">Volver al inicio</button></div>
       </section>
     </main>
 
